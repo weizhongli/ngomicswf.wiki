@@ -11,3 +11,11 @@ NGOMICS-WF is a workflow tool for batch omics data analysis. This workflow tool 
 NGOMICS-wf is written in Python. Python 2.7 or higher is required. The tool works under standalone Linux computer or Linux cluster with a queue system. It has been tested with Open Grid Engine (OGE), previously known as Sun Grid Engine (SGE). Many other computer cluster job queuing systems have very similar set of commands as OGE, so NGOMICS-WF should work with these systems with minor modification.
 
 == Configure and run workflow ==
+The NGOMICS-wf workflow tool is illustrated in the Figure 1. Given an example workflow or pipeline (Fig. 1a) and a list of samples that need to run through this workflow. Three steps are needed before running the workflow.
+1.	Create a sample file (Fig. 1b). Each line in this file contain a sample, starting with sample name at beginning, optionally followed by a list of parameters for the sample, all delimited by space or TAB.
+2.	Create a wokflow config file (Fig. 1c, 1d, 1e). This file defines some local variables and setting, compute resources and the actual command to run the workflow. This config file needs to be written in Python, but you don’t have to know Python to write the config file. You can use the pre-configured workflow config files as template to implement yours.
+a.	Local variables (Fig. 1c). As shown in the figure, you can define a set of local variables, which can be used in actual job scripts.
+b.	Local computer resources (Fig. 1d). You can define multiple computing environments to run your jobs in the pipeline. Computing environment can be on local computer or on computer cluster. You can define separate computing environments for different queues on a computer cluster.
+c.	Job commands (Fig. 1e). For each job in the pipeline, you will need to define a shell script template and to declare the input, dependent jobs, computing resources and so on. There are some special variables (the ones with $ sign) in the job command template. These variables will be replaced by local variables, job parameters, job name, sample name etc according to a set of rules. Based on the template, the workflow engine (Fig. 1f) will generate shell script for each job sample pair (Fig. 1g). Rules for variables replacement are:
+
+[[https://github.com/weizhongli/ngomicswf/blob/master/doc/ngomics-fig1.png]]
