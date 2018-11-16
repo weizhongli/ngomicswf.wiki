@@ -62,8 +62,7 @@ Here, this command let workflow only write the shell scripts without executing t
 * command_name_opt etc: for SGE and many other queuing system. The opts for job name, error output and std output are '-N', '-e', '-o'. Usually you don’t need to change
 * template: you can put additional options allowed by your queuing system to define the queue name, env variables etc.
 
-<PRE>
-NGS_executions['qsub_1'] = {
+ <nowiki> NGS_executions['qsub_1'] = {
   'type'                : 'qsub-pe',
   'qsub_exe'            : 'qsub',
   'cores_per_node'      : 32,
@@ -73,13 +72,11 @@ NGS_executions['qsub_1'] = {
   'command_err_opt'     : '-e',
   'command_out_opt'     : '-o',
   'template'            : '''#!/bin/bash
-#$ -q all.q
-#$ -v PATH
-#$ -V
-
-'''
-}
-</PRE>
+ #$ -q all.q
+ #$ -v PATH
+ #$ -V
+ '''
+ }</nowiki>
 
 
 '''Job configuration''': As introduced earlier, each job in the pipeline is configured as in Fig. 1e and box below. And special variables (starting with $ sign) will be replaced, as described before. Here are some additional details:
@@ -87,8 +84,7 @@ NGS_executions['qsub_1'] = {
 * CMD_opts: you can define a list of parameters here. You can certainly put parameters in the template, but put in CMD_opts array will allow you to change them at run-time, with additional -T or -t option to NG-Omics-WF.py (see next section)
 * No_parallel: how many instances you want to submit this job. If this value is >1, then the workflow engine will submit the script multiple times. Then you need to have logic built in your command so that multiple scripts can run simultaneously. 
 
-<PRE>
-NGS_batch_jobs['Job_A'] = {
+ <nowiki> NGS_batch_jobs['Job_A'] = {
    'CMD_opts'      : ['100' ], # options
    'execution'     : 'qsub_1', # execution environment
    'cores_per_cmd' : 4,        # number threads used
@@ -112,33 +108,27 @@ NGS_batch_jobs['Job_A'] = {
  #...
  # more Linux/shell commands can be added here
  ''' # end command template
- }
- </PRE>
+ } </nowiki>
+
 
 '''Run-time parameter file''': if you want to change command line parameters within each job, without change the workflow config file. You can use CMD_opts to define a list of default parameters in the workflow config file. For example:
 
-<PRE>
-NGS_batch_jobs['Job_E'] = {
+ <nowiki> NGS_batch_jobs['Job_E'] = {
   'injobs'    : ['Job_C','Job_D'], 
   'CMD_opts'  : ['100', '200'], 
   'command'   : '''       # begin command template
- 
-command -i $CMDOPTS.0 -j $CMDOPTS.1
-
+ command -i $CMDOPTS.0 -j $CMDOPTS.1
  ''' # end command template
- }
-</PRE>
+ } </nowiki>
 
 Then the workflow engine will translate the command to
 	Command -i 100 -j 200
 Here, if you want to use different parameters without changing the workflow config file you can make another parameter file like below, that use 111 and 222 to replace 100 and 200.
 
-<PRE>
-## TAB delimited parameter file
-## 1st col is the job name
-## other columns are parameters to replace CMD_opts list
-Job_E 111 222
-</PRE>
+ <nowiki> ## TAB delimited parameter file
+ ## 1st col is the job name
+ ## other columns are parameters to replace CMD_opts list
+ Job_E 111 222 </nowiki>
 
 Then run the workflow with  -T parameter_file 
 
