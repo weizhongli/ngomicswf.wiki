@@ -1,0 +1,13 @@
+Welcome to the NGOMICS-WF wiki!
+
+Program developed by Weizhong Li's lab at UCSD [[http://weizhongli-lab.org]] and JCVI [[http://jcvi.org]]
+
+Contact: wli@jcvi.org or liwz@sdsc.edu.
+
+== Introduction ==
+NGOMICS-WF is a workflow tool for batch omics data analysis. This workflow tool has been used in my group in several projects for many years. This tool can assist researchers with basic experiences in Linux system and Linux computer cluster to configure and run workflows for various types of omics data sets. In addition to the workflow tool, several pre-configured workflows that were tested and published are also available for analysis of metagenomic, metatranscriptomic, RNA-seq and 16S data.
+
+== Installation and requirement ==
+NGOMICS-wf is written in Python. Python 2.7 or higher is required. The tool works under standalone Linux computer or Linux cluster with a queue system. It has been tested with Open Grid Engine (OGE), previously known as Sun Grid Engine (SGE). Many other computer cluster job queuing systems have very similar set of commands as OGE, so NGOMICS-WF should work with these systems with minor modification.
+
+== Configure and run workflow ==
