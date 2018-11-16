@@ -29,8 +29,7 @@ The NGOMICS-wf workflow tool is illustrated in the Figure 1. Given an example wo
 
 # Setup a working directory. In the working directory, make separate directories for each sample, using sample name as the directory name. Put the input files (e.g. fastq files) inside each sample directory. So, you have a directory tree like this:
 
-<PRE>
-working_dir.....
+ <nowiki>working_dir.....
                 |___ sample_1 ___
                 |                |___R1.fq.gz
                 |                |___R2.fq.gz
@@ -42,8 +41,7 @@ working_dir.....
                 |___ other_samples_directories
                 |
                 |
-                |___ NGS-samples (sample file)
-</PRE>
+                |___ NGS-samples (sample file) </nowiki>
 
 After these three steps, you can run the workflow with command line within the working directory:
   nohup NG-Omics-WF.py -s NGS-samples -i NGS-WF-config.py &
