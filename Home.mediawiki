@@ -12,10 +12,46 @@ NGOMICS-wf is written in Python. Python 2.7 or higher is required. The tool work
 
 == Configure and run workflow ==
 The NGOMICS-wf workflow tool is illustrated in the Figure 1. Given an example workflow or pipeline (Fig. 1a) and a list of samples that need to run through this workflow. Three steps are needed before running the workflow.
-1.	Create a sample file (Fig. 1b). Each line in this file contain a sample, starting with sample name at beginning, optionally followed by a list of parameters for the sample, all delimited by space or TAB.
-2.	Create a wokflow config file (Fig. 1c, 1d, 1e). This file defines some local variables and setting, compute resources and the actual command to run the workflow. This config file needs to be written in Python, but you don’t have to know Python to write the config file. You can use the pre-configured workflow config files as template to implement yours.
-a.	Local variables (Fig. 1c). As shown in the figure, you can define a set of local variables, which can be used in actual job scripts.
-b.	Local computer resources (Fig. 1d). You can define multiple computing environments to run your jobs in the pipeline. Computing environment can be on local computer or on computer cluster. You can define separate computing environments for different queues on a computer cluster.
-c.	Job commands (Fig. 1e). For each job in the pipeline, you will need to define a shell script template and to declare the input, dependent jobs, computing resources and so on. There are some special variables (the ones with $ sign) in the job command template. These variables will be replaced by local variables, job parameters, job name, sample name etc according to a set of rules. Based on the template, the workflow engine (Fig. 1f) will generate shell script for each job sample pair (Fig. 1g). Rules for variables replacement are:
 
 [[https://github.com/weizhongli/ngomicswf/blob/master/doc/ngomics-fig1.png]]
+
+# Create a sample file (Fig. 1b). Each line in this file contain a sample, starting with sample name at beginning, optionally followed by a list of parameters for the sample, all delimited by space or TAB.
+# Create a wokflow config file (Fig. 1c, 1d, 1e). This file defines some local variables and setting, compute resources and the actual command to run the workflow. This config file needs to be written in Python, but you don’t have to know Python to write the config file. You can use the pre-configured workflow config files as template to implement yours.
+## Local variables (Fig. 1c). As shown in the figure, you can define a set of local variables, which can be used in actual job scripts.
+## Local computer resources (Fig. 1d). You can define multiple computing environments to run your jobs in the pipeline. Computing environment can be on local computer or on computer cluster. You can define separate computing environments for different queues on a computer cluster.
+## Job commands (Fig. 1e). For each job in the pipeline, you will need to define a shell script template and to declare the input, dependent jobs, computing resources and so on. There are some special variables (the ones with $ sign) in the job command template. These variables will be replaced by local variables, job parameters, job name, sample name etc according to a set of rules. Based on the template, the workflow engine (Fig. 1f) will generate shell script for each job sample pair (Fig. 1g). Rules for variables replacement are:
+### $SAMPLE will be replaced by sample name
+### $DATA.0 will be replaced by first parameter in sample file, and so on
+### $JOB will be replaced by job name
+### $INJOBS.0 will be replaced by the name of the 1st dependent job in injobs entry and so on
+### $CMD_opts.0 will be replaced by the 1st item in the CMD_opts entry, and so on
+### $ENV.var_name will be replaced by variables defined in Fig. 1c
+
+# Setup a working directory. In the working directory, make separate directories for each sample, using sample name as the directory name. Put the input files (e.g. fastq files) inside each sample directory. So, you have a directory tree like this:
+
+<PRE>
+working_dir.....
+                |___ sample_1 ___
+                |                |___R1.fq.gz
+                |                |___R2.fq.gz
+                |
+                |___ sample_2 ___
+                |                |___R1.fq.gz
+                |                |___R2.fq.gz
+                |
+                |___ other_samples_directories
+                |
+                |
+                |___ NGS-samples (sample file)
+</PRE>
+
+After these three steps, you can run the workflow with command line within the working directory:
+  nohup NG-Omics-WF.py -s NGS-samples -i NGS-WF-config.py &
+  Here 
+  NGS-samples is the filename of sample file (Fig. 1b)
+  NGS-WF-config.py is the filename of workflow config file (Fig. 1c, d, e)
+	
+You can also run this command first
+  NG-Omics-WF.py -s NGS-samples -i NGS-WF-config.py -J write-sh
+
+Here, this command let workflow only write the shell scripts without executing them. The scripts will be in WF-sh directory. So you can check whether these shell scripts are written. 
