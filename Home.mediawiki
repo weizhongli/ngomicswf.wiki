@@ -55,3 +55,96 @@ You can also run this command first
   NG-Omics-WF.py -s NGS-samples -i NGS-WF-config.py -J write-sh
 
 Here, this command let workflow only write the shell scripts without executing them. The scripts will be in WF-sh directory. So you can check whether these shell scripts are written. 
+
+== Additional details for configuration ==
+'''Queue configuration''': For execution on computer cluster, in workflow config file you can define the parameters of a queue (Fig. 1d and box below). 
+* qsub_exe: the command to call qsub, e.g. 'qsub' or '/opt/bin/qsub -myopt'
+* command_name_opt etc: for SGE and many other queuing system. The opts for job name, error output and std output are '-N', '-e', '-o'. Usually you don’t need to change
+* template: you can put additional options allowed by your queuing system to define the queue name, env variables etc.
+
+<PRE>
+NGS_executions['qsub_1'] = {
+  'type'                : 'qsub-pe',
+  'qsub_exe'            : 'qsub',
+  'cores_per_node'      : 32,
+  'number_nodes'        : 64,
+  'user'                : 'user_name', 
+  'command_name_opt'    : '-N',
+  'command_err_opt'     : '-e',
+  'command_out_opt'     : '-o',
+  'template'            : '''#!/bin/bash
+#$ -q all.q
+#$ -v PATH
+#$ -V
+
+'''
+}
+</PRE>
+
+
+'''Job configuration''': As introduced earlier, each job in the pipeline is configured as in Fig. 1e and box below. And special variables (starting with $ sign) will be replaced, as described before. Here are some additional details:
+* cores_per_cmd: this is the number of cores this job needs, if you run a program with 4 threads and this should be 4
+* CMD_opts: you can define a list of parameters here. You can certainly put parameters in the template, but put in CMD_opts array will allow you to change them at run-time, with additional -T or -t option to NG-Omics-WF.py (see next section)
+* No_parallel: how many instances you want to submit this job. If this value is >1, then the workflow engine will submit the script multiple times. Then you need to have logic built in your command so that multiple scripts can run simultaneously. 
+
+<PRE>
+NGS_batch_jobs['Job_A'] = {
+   'CMD_opts'      : ['100' ], # options
+   'execution'     : 'qsub_1', # execution environment
+   'cores_per_cmd' : 4,        # number threads used
+   'no_parallel'   : 1,        # number jobs to run
+   'command'       : '''       # begin command template
+ $ENV.NGS_bin_dir/prog_A -i $SAMPLE \\ #for multiline command 
+   -j $CMDOPTS.0 -x $DATA.0 -y $DATA.1
+ # ...
+ # more Linux/shell commands can be added here
+ ''' # end command template
+ }
+ # ... template for other jobs
+ NGS_batch_jobs['Job_E'] = {
+   'injobs'    : ['Job_C','Job_D'], # job_E depends on job_C,job_D
+   'CMD_opts'  : ['xx', 'yy'], # options
+   'execution’ : 'qsub_1',     # execution environment
+   'cores_per_cmd' : 4,        # number threads used
+   'no_parallel'   : 1,        # number jobs to run
+   'command'       : '''       # begin command template
+ $ENV.NGS_bin_dir/prog_E -i $INJOBS.0/fileC -j $INJOBS.1/fileD  
+ #...
+ # more Linux/shell commands can be added here
+ ''' # end command template
+ }
+ </PRE>
+
+'''Run-time parameter file''': if you want to change command line parameters within each job, without change the workflow config file. You can use CMD_opts to define a list of default parameters in the workflow config file. For example:
+
+<PRE>
+NGS_batch_jobs['Job_E'] = {
+  'injobs'    : ['Job_C','Job_D'], 
+  'CMD_opts'  : ['100', '200'], 
+  'command'   : '''       # begin command template
+ 
+command -i $CMDOPTS.0 -j $CMDOPTS.1
+
+ ''' # end command template
+ }
+</PRE>
+
+Then the workflow engine will translate the command to
+	Command -i 100 -j 200
+Here, if you want to use different parameters without changing the workflow config file you can make another parameter file like below, that use 111 and 222 to replace 100 and 200.
+
+<PRE>
+## TAB delimited parameter file
+## 1st col is the job name
+## other columns are parameters to replace CMD_opts list
+Job_E 111 222
+</PRE>
+
+Then run the workflow with  -T parameter_file 
+
+== Pre-configured workflows ==
+These are examples (workflow-example folder) that can be used as template to implement your workflows. 
+
+More parameters: more up-to-date help information and usage can be printed with
+./NGS-WF-config.py -h
+
