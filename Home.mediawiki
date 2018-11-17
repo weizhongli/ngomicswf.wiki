@@ -52,7 +52,7 @@ After these three steps, you can run the workflow with command line within the w
 You can also run this command first
   NG-Omics-WF.py -s NGS-samples -i NGS-WF-config.py -J write-sh
 
-Here, this command let workflow only write the shell scripts without executing them. The scripts will be in WF-sh directory. So you can check whether these shell scripts are written. 
+With this command, workflow engine only writes the shell scripts without executing them. The scripts will be in WF-sh directory. So you can check whether these shell scripts are written. 
 
 == Additional details for configuration ==
 '''Queue configuration''': For execution on computer cluster, in workflow config file you can define the parameters of a queue (Fig. 1d and box below). 
@@ -130,9 +130,13 @@ Here, if you want to use different parameters without changing the workflow conf
 
 Then run the workflow with  -T parameter_file 
 
-== Pre-configured workflows ==
-These are examples (workflow-example folder) that can be used as template to implement your workflows. 
+== Additional usage ==
+More up-to-date help information and usage can be printed with
+ ./NGS-WF-config.py -h
 
-More parameters: more up-to-date help information and usage can be printed with
-./NGS-WF-config.py -h
+
+== Pre-configured workflows ==
+These are examples (workflow-example folder) that can be used as template to implement your workflows. Please carefully read the README files with each workflow examples for detailed instructions.
+
+
 
