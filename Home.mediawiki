@@ -134,9 +134,13 @@ Then run the workflow with  -T parameter_file
 More up-to-date help information and usage can be printed with
  ./NGS-WF-config.py -h
 
+== First example ==
+Within workflow-examples folder, there is very simple workflow example: First-example.py
+and there is a readme file: First-example.README
+Please follow the instructions in First-example.README to complete this simple example.
 
 == Pre-configured workflows ==
-These are examples (workflow-example folder) that can be used as template to implement your workflows. Please carefully read the README files with each workflow examples for detailed instructions.
+These are other examples (workflow-exampled folder) that can be used as template to implement your workflows. Please carefully read the README files with each workflow examples for detailed instructions.
 
 
 
