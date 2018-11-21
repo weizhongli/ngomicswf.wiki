@@ -142,5 +142,7 @@ Please follow the instructions in First-example.README to complete this simple e
 == Pre-configured workflows ==
 These are other examples (workflow-exampled folder) that can be used as template to implement your workflows. Please carefully read the README files with each workflow examples for detailed instructions.
 
+=== NG-Omics-microbiome-example.py ===
+This workflow performs functional annotation for metagenomic samples. Please follow detailed instructions in NG-Omics-microbiome-example.README.
 
 
