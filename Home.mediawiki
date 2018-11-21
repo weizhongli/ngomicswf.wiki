@@ -145,4 +145,8 @@ These are other examples (workflow-exampled folder) that can be used as template
 === NG-Omics-microbiome-example.py ===
 This workflow performs functional annotation for metagenomic samples. Please follow detailed instructions in NG-Omics-microbiome-example.README.
 
+=== NG-Omics-Miseq-16S.py ===
+This workflow performs OTU clustering and annotation for Miseq-based 16S data. It is described in 
+[[https://www.biorxiv.org/content/early/2017/06/22/153783]]. The detailed usage is available from
+[[https://github.com/weizhongli/cdhit/wiki/6.-CD_HIT_OTU_MiSeq]].
 
