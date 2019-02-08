@@ -135,8 +135,8 @@ More up-to-date help information and usage can be printed with
  ./NGS-WF-config.py -h
 
 == First example ==
-Within workflow-examples folder, there is very simple workflow example: First-example.py
-and there is a readme file: First-example.README
+Within workflow-examples folder, there is very simple workflow example: [[First-example.py|https://github.com/weizhongli/ngomicswf/blob/master/workflow-examples/First-example.py]]
+and there is a readme file: [[First-example.README|https://github.com/weizhongli/ngomicswf/blob/master/workflow-examples/First-example.README]]
 Please follow the instructions in First-example.README to complete this simple example.
 
 == Pre-configured workflows ==
